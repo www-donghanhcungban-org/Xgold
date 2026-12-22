@@ -39,6 +39,11 @@ is_in() { local needle="$1"; shift; for x in "$@"; do [ "$x" = "$needle" ] && re
 # `.xtemplates/` là khung X-Templates chép nguyên (vendored, install.py): tài liệu của nó nhắc
 # đường dẫn ở dự án đích và đã có kiểm liên kết riêng ở repo khung — không quét ở đây.
 DOC_SPECS=('*.md' '*.sh' '*.ps1' ':(exclude).xtemplates/**')
+# Skill/agent/hook do khung cài vào `.claude/` cũng là bản chép nguyên: miễn đúng các tệp có trong manifest của khung.
+# Tệp riêng của dự án trong `.claude/` không có trong manifest nên vẫn bị quét.
+while IFS= read -r f; do
+  [ -n "$f" ] && DOC_SPECS+=(":(exclude,literal)$f")
+done < <(python3 -c 'import json; print("\n".join(p for p in json.load(open(".xtemplates/manifest.json"))["files"] if p.startswith(".claude/")))')
 
 grep_files() {
   git grep -l "$@" -- "${DOC_SPECS[@]}" 2>/dev/null || true
