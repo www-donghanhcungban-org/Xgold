@@ -8,8 +8,9 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: './vitest.setup.ts',
-    // Loại E2E (Playwright) khỏi Vitest — hai bộ chạy riêng.
-    exclude: ['node_modules', 'e2e', '.next'],
+    // Loại E2E (Playwright) khỏi Vitest — hai bộ chạy riêng. `.xtemplates` là khung chép nguyên,
+    // test của nó chạy ở repo khung.
+    exclude: ['node_modules', 'e2e', '.next', '.xtemplates/**'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],
