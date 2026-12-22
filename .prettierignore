@@ -7,3 +7,5 @@ CHANGELOG.md
 # Bản sao khung X-Templates (chỉ đọc, do install.py quản lý — không format tay)
 .xtemplates
 .claude/skills
+.claude/agents/executor-deep.md
+.claude/agents/executor-mech.md
