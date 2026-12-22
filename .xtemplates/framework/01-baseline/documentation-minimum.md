@@ -3,7 +3,7 @@ title: Tài liệu tối thiểu (README · runbook · ADR · CHANGELOG)
 kind: baseline
 prefix: BASE-DOC
 applies_to: [all]
-updated: 2026-10-16
+updated: 2026-12-02
 ---
 
 # Tài liệu tối thiểu (README · runbook · ADR · CHANGELOG)
@@ -43,7 +43,7 @@ updated: 2026-10-16
 - [ ] `BASE-DOC-005` **MUST** Lệnh "cài → chạy → test" trong README được **CI chạy thật** từ clone sạch (smoke) để tài liệu không lệch mã. → Kiểm: job CI `readme-smoke` thực thi đúng các lệnh (trích từ block ```bash có nhãn hoặc từ `xt.yaml`/`runtime.yaml`), exit 0. · Nguồn: P1; evidence-and-sources.md luật 5
 - [ ] `BASE-DOC-006` **MUST** Liên kết nội bộ trong tài liệu trỏ tới file có thật; liên kết ngoài không chết. → Kiểm: `lychee --offline` (nội bộ, chặn merge) + `lychee` có mạng (cron, cảnh báo) = 0 lỗi. · Nguồn: conventions.md §7
 - [ ] `BASE-DOC-007` **MUST** Tài liệu mô tả **giao diện bên ngoài** (API/CLI/SDK/định dạng file/sự kiện) được **sinh từ nguồn sự thật** (OpenAPI/proto/docstring/`--help`) hoặc kiểm khớp bằng test; không có bảng tham số viết tay riêng. → Kiểm: CI chạy generator tài liệu (OpenAPI, `--help`, typedoc…) rồi `git diff --exit-code` trên thư mục docs được sinh. · Nguồn: OpenSSF Badge `documentation_interface`; P5
-- [ ] `BASE-DOC-008` **MUST@M** Có file trạng thái dự án (`PROGRESS.md` theo [`../templates/PROGRESS.md`](../templates/PROGRESS.md), ≤ 8 KB, 4 mục) để phiên sau tiếp tục; SHA/ngày ghi trong đó phải là tổ tiên của HEAD. → Kiểm: `xt.py progress-check` chạy trong CI. Mục sàn; luật đầy đủ ở nhà [`LOOP-HARNESS-004`/`005`](../11-autonomous-loop/harness-files.md). · Nguồn: catalog 21 §8 điểm 9, 23 §2.1
+- [ ] `BASE-DOC-008` **MUST@M** Có file trạng thái dự án (`PROGRESS.md` theo [`../templates/PROGRESS.md`](../templates/PROGRESS.md), ≤ 8 800 ký tự, 4 mục) để phiên sau tiếp tục; SHA/ngày ghi trong đó phải là tổ tiên của HEAD. → Kiểm: `xt.py progress-check` chạy trong CI. Mục sàn; luật đầy đủ ở nhà [`LOOP-HARNESS-004`/`005`](../11-autonomous-loop/harness-files.md). · Nguồn: catalog 21 §8 điểm 9, 23 §2.1
 - [ ] `BASE-DOC-009` **SHOULD** Tài liệu phân loại theo Diátaxis: `docs/tutorials/`, `docs/how-to/`, `docs/reference/`, `docs/explanation/` (hoặc nhãn tương đương trong mục lục); mỗi trang thuộc một loại. → Kiểm: mục lục `docs/README.md` gắn loại cho mỗi trang. · Nguồn: Diátaxis
 - [ ] `BASE-DOC-010` **SHOULD** Mỗi trang tài liệu có `updated: YYYY-MM-DD` (frontmatter) và/hoặc mốc phiên bản áp dụng; trang quá 12 tháng không cập nhật được đánh dấu "cần rà". → Kiểm: script liệt kê trang có `updated` cũ hơn 365 ngày, xuất cảnh báo trong CI. · Nguồn: [`../10-workflow/documentation-workflow.md`](../10-workflow/documentation-workflow.md)
 - [ ] `BASE-DOC-011` **SHOULD** Thay đổi hành vi người dùng thấy, cấu hình, API hay lệnh vận hành phải **đi kèm cập nhật tài liệu trong cùng PR**; PR template có ô "Docs". → Kiểm: CI cảnh báo khi diff chạm `src/**/api|cli|config` mà không chạm `docs/**|README.md|CHANGELOG.md` (trừ nhãn `no-docs` có lý do). · Nguồn: Docs as Code (Write the Docs)
@@ -52,8 +52,8 @@ updated: 2026-10-16
 - [ ] `BASE-DOC-014` **SHOULD** Tài liệu không chứa bí mật, dữ liệu người dùng thật, hay thông tin nội bộ nhạy cảm (IP nội bộ, tên máy chủ) dù repo riêng tư. → Kiểm: gitleaks quét `docs/`; review checklist. · Nguồn: OWASP Logging CS (data to exclude) áp cho tài liệu
 - [ ] `BASE-DOC-015` **MAY** Xuất bản docs bằng SSG (MkDocs/Zensical, Starlight, Docusaurus, Sphinx, mdBook) kèm `llms.txt` và bản `.md` cho mỗi trang (xem [`../18-cross-cutting/docs-for-ai-agents.md`](../18-cross-cutting/docs-for-ai-agents.md)). → Kiểm: `curl -f <site>/llms.txt`. · Nguồn: llms.txt v2
 - [ ] `BASE-DOC-016` **MAY** Giữ bằng chứng tách khỏi tuyên bố: `docs/evidence/<ngày>/` (hoặc `.autopilot/evidence/`) chứa output lệnh/báo cáo được trích dẫn trong tài liệu. → Kiểm: tài liệu "đã đạt X" link tới file bằng chứng. · Nguồn: catalog 23 §4.4; evidence-and-sources.md §2
-- [ ] `BASE-DOC-017` **SHOULD** Mọi con số công bố (README, ghi chú phát hành, trang giới thiệu: hiệu năng, độ chính xác, benchmark) trỏ tới **file kết quả đã commit** kèm điều kiện đo (phần cứng, phiên bản, cỡ mẫu); có test so con số trong tài liệu với file đó, lệch thì CI đỏ. → Kiểm: test kiểu `test_readme_numbers.py` chạy trong CI. · Nguồn: `seeker19110/stored` 17 §2c.2 (AnyJev: `tests/test_readme_numbers.py` kiểm bảng README khớp JSON đã commit; đọc 2026-10-16)
-- [ ] `BASE-DOC-018` **SHOULD** `docs/limitations.md` (hoặc mục "Giới hạn đã biết" trong README) ghi điều sản phẩm **không làm** và khi nào số liệu hết đúng; cập nhật khi đổi hành vi. → Kiểm: file tồn tại và README link tới nó. · Nguồn: `seeker19110/stored` 17 §2c.3 (AnyJev `docs/limitations.md`), 21 §10b (`SECURITY.md` tự khai giới hạn rõ); đọc 2026-10-16
+- [ ] `BASE-DOC-017` **SHOULD** Mọi con số công bố (README, ghi chú phát hành, trang giới thiệu: hiệu năng, độ chính xác, benchmark) trỏ tới **file kết quả đã commit** kèm điều kiện đo (phần cứng, phiên bản, cỡ mẫu); có test so con số trong tài liệu với file đó, lệch thì CI đỏ. Cùng luật cho **tuyên bố năng lực** ("accessible", "offline", "no telemetry"): có bằng chứng đo kèm link, hoặc ghi chưa kiểm vào `docs/limitations.md` (`BASE-DOC-018`); số trong README có thể do CI sinh, đặt giữa marker `<!-- ci:value:NAME -->…<!-- /ci:value -->` từ file kết quả đã commit (ghi ngày, commit, n). Số trong **asset hình** (banner SVG/PNG, ảnh og/social card, ảnh docs) chịu cùng luật: sinh từ cùng nguồn dữ liệu đã commit hoặc có test khớp số trong SVG/alt-text với README; tuyên bố quy mô không có file kết quả (followers, views, người dùng) ghi ngày + nguồn cạnh số, hoặc bỏ. → Kiểm: test kiểu `test_readme_numbers.py` chạy trong CI, hoặc job sinh lại phần marker rồi `git diff --exit-code`. · Nguồn: `www-donghanhcungban-org/stored` 17 §2c.2 (AnyJev: `tests/test_readme_numbers.py` kiểm bảng README khớp JSON đã commit; đọc 2026-10-16), 06 §7d–7e (README khai 52/52, tự chạy 49; FigCraft `docs/gaps.md`; rà 2026-10-18)
+- [ ] `BASE-DOC-018` **SHOULD** `docs/limitations.md` (hoặc mục "Giới hạn đã biết" trong README) ghi điều sản phẩm **không làm** và khi nào số liệu hết đúng; cập nhật khi đổi hành vi. → Kiểm: file tồn tại và README link tới nó. · Nguồn: `www-donghanhcungban-org/stored` 17 §2c.3 (AnyJev `docs/limitations.md`), 21 §10b (`SECURITY.md` tự khai giới hạn rõ); đọc 2026-10-16 · Mẫu: [`../templates/LIMITATIONS.md`](../templates/LIMITATIONS.md)
 
 ## Bẫy thường gặp
 
@@ -61,7 +61,7 @@ updated: 2026-10-16
 - **Wiki ngoài repo** "để dễ sửa" → không review, không versioning, lệch mã sau một quý. Docs-as-code.
 - **ADR sửa tại chỗ khi đổi ý** → mất lịch sử vì sao. Viết ADR mới, đánh dấu cái cũ "superseded".
 - **Tài liệu API viết tay cạnh OpenAPI.** Hai nguồn sự thật. Sinh một chiều.
-- **PROGRESS.md thành nhật ký 400 dòng** (khung cũ từng mắc) → tốn ngữ cảnh, không ai đọc. Giữ ≤ 8 KB, 4 mục; lịch sử sang CHANGELOG.
+- **PROGRESS.md thành nhật ký 400 dòng** (khung cũ từng mắc) → tốn ngữ cảnh, không ai đọc. Giữ ≤ 8 800 ký tự, 4 mục; lịch sử sang CHANGELOG.
 - **Runbook viết trước sự cố và không bao giờ chạy thử.** Mỗi alert → một mục runbook đã diễn tập (xem [`../15-operations/incident-response.md`](../15-operations/incident-response.md)).
 - **Trộn tutorial với reference** → người học bị ngợp bảng tham số, người tra bị kể chuyện. Tách theo Diátaxis.
 - **Dán URL staging/IP nội bộ/khoá thử vào docs** — docs là nơi bí mật rò rỉ ít bị quét nhất. Quét docs như quét mã.
@@ -94,5 +94,5 @@ updated: 2026-10-16
 - C4 model: <https://c4model.com/> — xác minh 2026-10-13 (theo lifecycle.md)
 - llms.txt v2 (cập nhật 2026-08-10): <https://llmstxt.org/> — xác minh 2026-10-13
 - lychee v0.24.2: <https://github.com/lycheeverse/lychee/releases/latest> — xác minh 2026-10-13; markdownlint-cli2 (MIT): <https://github.com/DavidAnson/markdownlint-cli2> — không có trang release ngày 2026-10-13, phiên bản **(chưa xác minh)**
-- Catalog `seeker19110/stored` 16 §2 (tài liệu tốt cho AI = tài liệu tốt cho người + markdown sạch), 21 §8 điểm 9 và 23 §2.1/§4.4 (PROGRESS ≤ 8 KB, freshness, bằng chứng tách khỏi tuyên bố), đọc 2026-10-13; khung cũ X-stored `project-completion.md`, `PROGRESS.md` (bài học nhật ký 376 dòng) commit `1b80fe4` theo [`../../research/2026-10-13-old-framework-analysis.md`](../../research/2026-10-13-old-framework-analysis.md).
-- Catalog `seeker19110/stored` 17 §2c.2–§2c.3 (AnyJev: `test_readme_numbers.py`, `docs/limitations.md`), 21 §10b (`SECURITY.md` tự khai giới hạn) — đọc 2026-10-16.
+- Catalog `www-donghanhcungban-org/stored` 16 §2 (tài liệu tốt cho AI = tài liệu tốt cho người + markdown sạch), 21 §8 điểm 9 và 23 §2.1/§4.4 (PROGRESS ≤ 8 KB, freshness, bằng chứng tách khỏi tuyên bố), đọc 2026-10-13; khung cũ X-stored `project-completion.md`, `PROGRESS.md` (bài học nhật ký 376 dòng) commit `1b80fe4` theo [`../../research/2026-10-13-old-framework-analysis.md`](../../research/2026-10-13-old-framework-analysis.md).
+- Catalog `www-donghanhcungban-org/stored` 17 §2c.2–§2c.3 (AnyJev: `test_readme_numbers.py`, `docs/limitations.md`), 21 §10b (`SECURITY.md` tự khai giới hạn) — đọc 2026-10-16.

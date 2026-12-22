@@ -33,3 +33,6 @@ next-env.d.ts
 
 # X-Templates: trạng thái autopilot cục bộ
 .autopilot/
+
+# Công cụ quy trình: trạng thái autopilot cục bộ, settings cá nhân
+.claude/settings.local.json

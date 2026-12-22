@@ -4,7 +4,7 @@ kind: profile
 slug: cli-tool
 prefix: PRF-CLI
 modules: [04-standards/*, 05-architecture/*, 08-backend/reliability-and-errors, 10-workflow/*, 11-autonomous-loop/*, 12-security/*, 14-testing-quality/*, 15-operations/observability, 15-operations/maintenance-and-lifecycle, 16-compliance-privacy/*, 17-product-project/*, 18-cross-cutting/*]
-updated: 2026-10-14
+updated: 2026-11-24
 ---
 
 # Hồ sơ: Công cụ dòng lệnh
@@ -41,7 +41,7 @@ Xác minh ngày **2026-10-13** — **xác minh lại trước khi dùng**. Chọ
 | Thành phần | Mặc định | Phiên bản (xác minh 2026-10-13) | Thay thế + điều kiện |
 |---|---|---|---|
 | Ngôn ngữ (binary tĩnh) | Go | 1.27.2 (1.26.9 vẫn hỗ trợ) | Rust 1.99.0 khi cần hiệu năng/an toàn bộ nhớ tối đa |
-| Ngôn ngữ (hệ Node) | TypeScript 7.0.2 trên Node 24 LTS (24.21.0) | — | Bun single-file executable (chưa xác minh phiên bản) |
+| Ngôn ngữ (hệ Node) | TypeScript 7.0.2 trên Node 24 LTS (24.22.3) | — | Bun single-file executable (chưa xác minh phiên bản) |
 | Ngôn ngữ (Python) | Python 3.14.8 (3.15.0 vừa ra 2026-10-09 — né `x.0`) | — | — |
 | Parser argv | Go: `cobra` (chưa xác minh phiên bản) · Rust: `clap` 4.6.7 · TS: `commander` 15.0.0 · Python: `typer` 0.27.3 / `click` 8.5.0 | — | `@oclif/core` 5.1.7 khi CLI nhiều plugin; stdlib `flag`/`argparse` khi 1–2 lệnh |
 | Đóng gói/phát hành | Go: GoReleaser v2.18.3 (checksums SHA-256 mặc định) · Rust: `cargo-dist` 0.32.0 · TS: `tsdown` 0.23.1 (hoặc `tsup` 8.5.1) + npm · Python: `uv` 0.13.0 + `hatch` 1.18.1 | — | Nix/Homebrew formula sinh từ release |
@@ -73,6 +73,7 @@ Xác minh ngày **2026-10-13** — **xác minh lại trước khi dùng**. Chọ
 - [ ] `PRF-CLI-018` **SHOULD** Phân phối qua package manager phổ biến của nền tảng đích (Homebrew tap, scoop/winget, apt/rpm, `npx`/`uvx`) với manifest sinh tự động từ release. → Kiểm: formula/manifest cập nhật cùng tag; smoke install trong CI.
 - [ ] `PRF-CLI-019` **MAY** Shell completion (bash/zsh/fish/pwsh) sinh từ parser; man page sinh từ cùng nguồn `--help`. → Kiểm: `cmd completion zsh` xuất file hợp lệ; test man page build.
 - [ ] `PRF-CLI-020` **MAY** Chế độ cho AI agent: `--json` đầy đủ, `--non-interactive`, thông điệp lỗi có cấu trúc, `--help` ngắn gọn đủ để model gọi đúng (xem [`../18-cross-cutting/docs-for-ai-agents.md`](../18-cross-cutting/docs-for-ai-agents.md)). → Kiểm: test chạy dưới `CI=1` + stdin đóng qua mọi lệnh.
+- [ ] `PRF-CLI-021` **SHOULD** CLI tự nâng quyền hoặc cài helper nâng quyền (sudo re-exec, `pkexec`, drop-in sudoers) chỉ nhận **hành động định sẵn** với tham số đã validate; không `exec "$@"`/`sh -c` chạy lệnh tuỳ ý; chi tiết polkit/macOS ở [`PRF-DESK-018`](desktop-app.md). → Kiểm: như `PRF-DESK-018`. · Nguồn: polkit(8), pkexec(1) <https://www.freedesktop.org/software/polkit/docs/latest/pkexec.1.html>; `www-donghanhcungban-org/stored` 13 §6e (rà 2026-10-18)
 
 ## Cổng chất lượng tương đương
 
@@ -109,3 +110,4 @@ Xác minh ngày **2026-10-13** — **xác minh lại trước khi dùng**. Chọ
 - Phiên bản: endoflife.date `go`, `rust`, `python`, `nodejs`; crates.io `clap`, `cargo-dist`, `cargo-deny`; npm `commander`, `@oclif/core`, `tsdown`, `tsup`, `size-limit`, `vitest`, `@biomejs/biome`; PyPI `typer`, `click`, `uv`, `hatch`, `pip-audit` — xác minh 2026-10-13.
 - (chưa xác minh) `cobra`, `hyperfine`, `golangci-lint`, `ruff`/`pyright` phiên bản, `insta`, `testscript`, `syrupy`, `fast-check`/`proptest`/`hypothesis`, Bun — không tra ngày 2026-10-13.
 - Catalog: §2.6 (checksum, cấm `curl | sh`, telemetry mặc định), §3 — `research/2026-10-13-stored-catalog-extraction.md`; khung cũ KHUNG-3 C6 (commit `1b80fe4`).
+- pkexec(1) / polkit(8) (chi tiết ở `PRF-DESK-018`): <https://www.freedesktop.org/software/polkit/docs/latest/pkexec.1.html> — xác minh 2026-10-18. Catalog `www-donghanhcungban-org/stored` 13 §6e — rà 2026-10-18.

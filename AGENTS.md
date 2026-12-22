@@ -67,3 +67,9 @@ Autopilot bắt đầu bằng `python3 .xtemplates/scripts/xt.py doctor --fix` (
 - Kiến trúc/thư viện chính và lý do: `docs/adr/` (bắt đầu từ `0001-stack-selection.md`); quy ước code ở `docs/CONVENTIONS.md`. `CLAUDE.md` của dự án vẫn là luật riêng (quy trình PR, báo cáo xác thực); mâu thuẫn với file này → theo cái chặt hơn về an toàn/dữ liệu.
 - Môi trường & secrets: biến môi trường validate bằng zod lúc khởi động (`lib/env.ts`); mẫu ở `.env.example`; không ghi giá trị thật vào code/log/commit; CI nạp qua GitHub Secrets.
 - Giao tiếp: tiếng Việt có dấu, ngắn, dẫn đầu bằng kết quả; báo cáo cuối việc: đã làm · bằng chứng · quyết định tự duyệt (D-NNN) · còn treo · đề xuất.
+
+## Luật bổ sung từ khung 3.48.0
+
+- **Quét PR mở** (`LOOP-STOP-032`): khi số hiệu PR vừa mở chia hết cho 5 (hoặc đã vượt một bội của 5 chưa quét), chạy `git fetch origin` và `gh pr list --state open` một lần, xử lý tuần tự từ số nhỏ nhất bằng `python3 .xtemplates/scripts/xt.py pr next --pr <N>`; không sửa nội dung PR của người khác.
+- **Kỷ luật đẩy và chờ nền** (`WF-GIT-021`, `LOOP-HARNESS-034`): gộp nhánh đích ngay trước khi mở PR; sau cổng commit đỏ thì `git add` lại rồi kiểm `git show --stat HEAD` trước khi đẩy; chờ việc nền bằng PID hoặc `run_in_background`, không dùng `pgrep -f`.
+- Luật riêng của dự án ở trên thắng khi khác với mục này.

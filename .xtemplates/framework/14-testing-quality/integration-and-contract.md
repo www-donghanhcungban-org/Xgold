@@ -3,7 +3,7 @@ title: Integration & contract test: DB thật, API contract, Pact, testcontainer
 kind: module
 prefix: QA-INT
 applies_to: [web-app, api-service, ai-agent, agentic-system, data-ml, monorepo, blockchain]
-updated: 2026-10-16
+updated: 2026-11-24
 ---
 
 # Integration & contract test: DB thật, API contract, Pact, testcontainers
@@ -24,7 +24,7 @@ updated: 2026-10-16
 
 | Nhu cầu | Mặc định | Thay thế + điều kiện | Không dùng |
 |---|---|---|---|
-| DB/queue/cache thật trong test | testcontainers (Node 12.2.0, Python 4.15.0, Go/Java có module riêng) | CI `services:` khi không có Docker-in-Docker; DB nhúng (embedded-postgres) khi sandbox agent cấm Docker | SQLite/in-memory thay Postgres |
+| DB/queue/cache thật trong test | testcontainers (Node 12.2.2, Python 4.15.0, Go/Java có module riêng) | CI `services:` khi không có Docker-in-Docker; DB nhúng (embedded-postgres) khi sandbox agent cấm Docker | SQLite/in-memory thay Postgres |
 | Hợp đồng HTTP nội bộ nhiều đội (consumer-driven) | Pact (`@pact-foundation/pact` 17.1.4, `pact-python` 3.4.1) + Pact Broker/PactFlow (**Broker OSS MIT; PactFlow thương mại**) | OpenAPI + provider test theo spec khi 1 đội sở hữu cả hai đầu | Pact cho API công khai nhiều consumer vô danh |
 | API công khai theo spec | Provider test từ OpenAPI (Schemathesis 4.31.0, Dredd) + oasdiff chặn breaking | Pact bi-directional khi có PactFlow | — |
 | Sự kiện/async | Schema registry (Avro/JSON Schema/Protobuf) + test tương thích schema | Pact message khi consumer-driven | Sự kiện không schema |
@@ -52,7 +52,8 @@ updated: 2026-10-16
 - [ ] `QA-INT-017` **SHOULD** Contract test cho sự kiện: schema sự kiện đăng ký trong registry, kiểm tương thích backward trước khi publish. → Kiểm: job `schema-compat` exit 0.
 - [ ] `QA-INT-018` **MAY** Nightly gọi sandbox thật của nhà cung cấp (thanh toán, LLM) với ngân sách giới hạn, cập nhật cassette khi lệch.
 - [ ] `QA-INT-019` **MAY** Blockchain: fork test trên mainnet snapshot (Foundry `--fork-url`) cho tích hợp với hợp đồng ngoài.
-- [ ] `QA-INT-020` **SHOULD** Khi cài đặt một chuẩn có bộ test hoặc test vector chính thức (VietQR/EMVCo, XML hoá đơn điện tử, FHIR, ISO 20022, IDS của buildingSMART…), CI chạy bộ đó **ghim theo phiên bản/commit**; ca chưa đạt ghi trong `known-gaps.txt` kèm lý do, và file này **chỉ được giảm**. → Kiểm: CI đỏ khi có ca fail mới ngoài `known-gaps.txt` hoặc khi số dòng `known-gaps.txt` tăng so với nhánh chính. · Nguồn: `seeker19110/stored` 23 §4.4 (Dhcb-Tools: corpus IDS buildingSMART 334 ca ghim commit + `known-gaps.txt`; đọc 2026-10-16)
+- [ ] `QA-INT-020` **SHOULD** Khi cài đặt một chuẩn có bộ test hoặc test vector chính thức (VietQR/EMVCo, XML hoá đơn điện tử, FHIR, ISO 20022, IDS của buildingSMART…), CI chạy bộ đó **ghim theo phiên bản/commit**; ca chưa đạt ghi trong `known-gaps.txt` kèm lý do, và file này **chỉ được giảm**. Tuyên bố "hỗ trợ <giao thức/spec> phiên bản V" (MCP, A2A, A2UI, OpenAPI profile…) trong README/PROJECT.md/Agent Card cần job conformance chính thức ghim đúng V (MCP: `modelcontextprotocol/conformance --requirements <rev>` cùng `--expected-failures <yaml>` thay cho `known-gaps.txt`; A2A: TCK, tối thiểu mục MUST), mỗi dòng baseline có ID ca + lý do; baseline không rỗng thì tuyên bố ghi "một phần" kèm danh sách ca chưa đạt (ca đã baseline vẫn là ca trượt), không thì bỏ tuyên bố; chưa có job thì bỏ tuyên bố hoặc ghi "chưa kiểm conformance" (liên quan `STD-AI-006`). → Kiểm: CI đỏ khi có ca fail mới ngoài `known-gaps.txt`, khi số dòng `known-gaps.txt` tăng so với nhánh chính, hoặc khi có `skip`/`xfail` trên ca conformance; script đọc phiên bản khai (`MCP 20\d{2}-\d{2}-\d{2}`, `A2A v\d`) → có job cùng phiên bản. · Nguồn: `www-donghanhcungban-org/stored` 23 §4.4 (Dhcb-Tools: corpus IDS buildingSMART 334 ca ghim commit + `known-gaps.txt`; đọc 2026-10-16); MCP conformance https://github.com/modelcontextprotocol/conformance (tra 2026-11-04)
+- [ ] `QA-INT-021` **SHOULD** Agent sửa CAD/BIM/3D kỹ thuật khai cổng riêng theo biểu diễn: schema/đơn vị, yêu cầu bàn giao (IDS…), geometry validity, kết quả host/export; không suy ảnh render, watertight hay IDS pass thành mọi lớp đã đạt. Preview/approval gắn hash model+spec, target ID và diff; model đổi sau preview thì tạo lại preview/approval trước khi áp; host trả `outcome_unknown` thì không retry mù ([`ARC-INT-011`](../05-architecture/integration-patterns.md), [`AI-AGENT-005`](../13-ai-engineering/agents-and-tools.md)); approval theo [`SEC-AI-005`](../12-security/ai-security.md), ghi hash/approval vào ledger: `PRF-AGENTIC-012`. → Kiểm: fixture stale preview, geometry lỗi dù schema đúng, schema đúng nhưng thiếu requirement — mỗi ca có outcome riêng, áp bị chặn. · Nguồn: stored 27 §3–4 (chưa xác minh)
 
 ## Bẫy thường gặp
 
@@ -70,7 +71,7 @@ updated: 2026-10-16
 
 | Công cụ | Lệnh | Đặt ở | Ngưỡng |
 |---|---|---|---|
-| testcontainers (Node 12.2.0 MIT, Python 4.15.0 Apache-2.0) | trong test; `TESTCONTAINERS_RYUK_DISABLED=false` | CI (runner có Docker) | 0 fail |
+| testcontainers (Node 12.2.2 MIT, Python 4.15.0 Apache-2.0) | trong test; `TESTCONTAINERS_RYUK_DISABLED=false` | CI (runner có Docker) | 0 fail |
 | Schemathesis 4.31.0 (MIT) | `schemathesis run openapi.yaml --url http://localhost:8080 --checks all --report junit` | CI PR (nhanh) + nightly (sâu) | 0 failure; 0 5xx |
 | oasdiff (Apache-2.0; phiên bản **chưa xác minh**) | `oasdiff breaking base.yaml head.yaml --fail-on ERR` | CI PR | 0 breaking |
 | Pact 17.1.4 / pact-python 3.4.1 (MIT) + Pact Broker | `pact-broker can-i-deploy --pacticipant <svc> --version $SHA --to-environment prod` | CI trước deploy | exit 0 |
@@ -81,9 +82,9 @@ updated: 2026-10-16
 
 ## Nguồn
 
-- Phiên bản công cụ (registry, xác minh 2026-10-13): npm `testcontainers` 12.2.0, `@pact-foundation/pact` 17.1.4; PyPI `testcontainers` 4.15.0 (2026-07-24), `pact-python` 3.4.1 (2026-09-17), `schemathesis` 4.31.0 (2026-10-12).
+- Phiên bản công cụ (registry, xác minh 2026-10-13; npm `testcontainers` 2026-11-24): npm `testcontainers` 12.2.2, `@pact-foundation/pact` 17.1.4; PyPI `testcontainers` 4.15.0 (2026-07-24), `pact-python` 3.4.1 (2026-09-17), `schemathesis` 4.31.0 (2026-10-12).
 - Pact specification (v1–v4; v4 là RFC #71): <https://docs.pact.io/implementation_guides/pact_specification> — xác minh 2026-10-13 (trang cập nhật 2022)
-- RFC 9457 Problem Details: <https://www.rfc-editor.org/rfc/rfc9457> — xác minh 2026-10-13
+- RFC 9457 Problem Details: <https://www.rfc-editor.org/info/rfc9457/> — xác minh 2026-10-13
 - OWASP API Security Top 10 2023: <https://api-security.owasp.org/> — xác minh 2026-10-13
-- Catalog `seeker19110/stored` 23 §3.3 (`check_authz_tests.py`, `ci_guard.py`, `run_smoke.sh`), 07 (record/replay) — đọc 2026-10-13.
-- Catalog `seeker19110/stored` 23 §4.4 (Dhcb-Tools: CI đối chiếu corpus chuẩn ghim commit — IDS buildingSMART 334 ca, BCF schema — với `known-gaps.txt`) — đọc 2026-10-16.
+- Catalog `www-donghanhcungban-org/stored` 23 §3.3 (`check_authz_tests.py`, `ci_guard.py`, `run_smoke.sh`), 07 (record/replay) — đọc 2026-10-13.
+- Catalog `www-donghanhcungban-org/stored` 23 §4.4 (Dhcb-Tools: CI đối chiếu corpus chuẩn ghim commit — IDS buildingSMART 334 ca, BCF schema — với `known-gaps.txt`) — đọc 2026-10-16.

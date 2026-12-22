@@ -3,7 +3,7 @@ title: Quyết định kiến trúc (ADR) và quản trị thay đổi kiến tr
 kind: module
 prefix: ARC-ADR
 applies_to: [all]
-updated: 2026-10-14
+updated: 2026-11-24
 ---
 
 # Quyết định kiến trúc (ADR) và quản trị thay đổi kiến trúc
@@ -65,7 +65,7 @@ updated: 2026-10-14
 - **Sửa ADR cũ cho khớp hiện tại** → mất lịch sử "tại sao"; người sau tưởng chưa từng có lý do khác. Tránh: ARC-ADR-004/005.
 - **Accepted = đã làm.** ADR chấp nhận 6 tháng, code chưa đụng; đọc chỉ mục tưởng hệ đã có. Tránh: ARC-ADR-007/008.
 - **ADR một phương án** ("Chúng ta dùng X") — không thể biết đã cân nhắc gì. Tránh: ARC-ADR-003.
-- **Phiên bản theo trí nhớ** trong ADR (khung cũ ghi "Postgres 16/17" trong khi 18 là major hiện hành; tên/giá
+- **Phiên bản theo trí nhớ** trong ADR (khung cũ ghi "Postgres 16/17" trong khi 18 là major hiện hành (2026-11: 19.0 mới ra, 18 vẫn hỗ trợ tới 2030); tên/giá
   model AI lệch giữa hai tài liệu — `research/2026-10-13-old-framework-analysis.md`). Tránh: ARC-ADR-006.
 - **ADR mô tả hệ nhiều máy khi repo chạy một máy** (ADR-0002 vs thực tế SQLite). Tránh: ARC-ADR-012 (bảng giả định vs thực tế).
 - **ADR nằm ngoài repo** (wiki/Slack) → agent và người mới không thấy. Tránh: ARC-ADR-001 (`docs/adr/` trong repo).
@@ -87,6 +87,6 @@ updated: 2026-10-14
 
 - MADR 4.0.0 (2024-09-17) — template và các mục: <https://adr.github.io/madr/>, changelog <https://raw.githubusercontent.com/adr/madr/main/CHANGELOG.md> — xác minh 2026-10-13 (không có bản 4.x mới hơn trong changelog ngày đó).
 - Khung cũ X-stored: `docs/adr/0000-template.md` (quy ước không sửa ADR cũ), `docs/adr/0003-thu-hep-ve-boi-canh-cuc-bo.md` (bảng giả định vs thực tế, điều kiện đọc lại), `.claude/commands/adr.md` (đánh số, research-first), spec §B3 (làn kiến trúc) — commit `1b80fe4`.
-- Catalog `seeker19110/stored` 23 §6.4 (reveser: `docs/adr/README.md` tách Status và Implementation status; catalog sinh từ mã + cổng drift), 23 §4.3 (`/hoc`: kiến trúc → ADR), 23 §4 (`pr-policy.yml`), đọc 2026-10-13.
+- Catalog `www-donghanhcungban-org/stored` 23 §6.4 (reveser: `docs/adr/README.md` tách Status và Implementation status; catalog sinh từ mã + cổng drift), 23 §4.3 (`/hoc`: kiến trúc → ADR), 23 §4 (`pr-policy.yml`), đọc 2026-10-13.
 - `research/2026-10-13-old-framework-analysis.md` (lệch phiên bản giữa tài liệu khung cũ), `research/2026-10-13-stored-catalog-extraction.md` (§ ADR tách cột).
 - markdownlint-cli2 0.23.3 MIT: <https://registry.npmjs.org/markdownlint-cli2/latest>; lychee 0.24.2: <https://crates.io/api/v1/crates/lychee> — xác minh 2026-10-13.

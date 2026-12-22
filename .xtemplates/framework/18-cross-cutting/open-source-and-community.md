@@ -3,7 +3,7 @@ title: Mã nguồn mở & cộng đồng: CONTRIBUTING, CoC, SECURITY.md, phát 
 kind: module
 prefix: XC-OSS
 applies_to: [all]
-updated: 2026-10-14
+updated: 2026-11-24
 ---
 
 # Mã nguồn mở & cộng đồng: CONTRIBUTING, CoC, SECURITY.md, phát hành công khai
@@ -46,7 +46,8 @@ updated: 2026-10-14
 - [ ] `XC-OSS-007` **MUST** Phát hành công khai có: tag ký, ghi chú phát hành người đọc được (không phải git log) nêu breaking/deprecation/lỗ hổng đã vá (CVE id), artefact kèm checksum và SBOM; publish lên registry qua **trusted publishing/OIDC** với 2FA bắt buộc. → Kiểm: release có `sbom.*.json`, `SHA256SUMS`; workflow publish có `id-token: write`, không token tĩnh; `release_notes_vulns` được ghi khi có CVE. · Nguồn: OpenSSF Badge `release_notes`, `release_notes_vulns`; Scorecard Signed-Releases; [`../12-security/supply-chain.md`](../12-security/supply-chain.md)
 - [ ] `XC-OSS-008` **MUST@L** Chính sách **phiên bản hỗ trợ và deprecation** công bố: dòng nào nhận vá bảo mật, bao lâu, thông báo deprecation trước ≥ 1 phiên bản minor hoặc ≥ 6 tháng; bảng trong `SECURITY.md`/`docs/support-policy.md`. → Kiểm: bảng tồn tại và khớp tag thực tế; CHANGELOG có mục `Deprecated` trước `Removed`. · Nguồn: Keep a Changelog 1.1.0 (deprecations); OpenSSF Badge `version_semver`
 - [ ] `XC-OSS-009` **MUST@L** Repo có ≥ 2 maintainer có quyền admin/publish (bus factor) và `GOVERNANCE.md`/`MAINTAINERS.md` nêu cách quyết định, thêm/bớt maintainer, và kế hoạch khi dự án ngừng (archive có thông báo, chuyển giao). → Kiểm: `gh api repos/{o}/{r}/collaborators?permission=admin` ≥ 2; file tồn tại. · Nguồn: Scorecard Maintained; OpenSSF Badge `bus_factor` (silver)
-- [ ] `XC-OSS-010` **MUST@L** Điểm **OpenSSF Scorecard** ≥ 7/10 và/hoặc OpenSSF Best Practices Badge mức *passing*; các check High/Critical (Branch-Protection, Token-Permissions, Dangerous-Workflow, Vulnerabilities, Signed-Releases, Code-Review, Binary-Artifacts) không đỏ. → Kiểm: workflow `ossf/scorecard-action` upload SARIF; badge trong README trỏ kết quả thật. · Nguồn: OpenSSF Scorecard v5.6.0; OpenSSF Best Practices Badge
+- [ ] `XC-OSS-010` **MUST@L** Điểm **OpenSSF Scorecard** ≥ 7/10 và/hoặc OpenSSF Best Practices Badge mức *passing*; các check High/Critical (Branch-Protection, Token-Permissions, Dangerous-Workflow, Vulnerabilities, Signed-Releases, Code-Review, Binary-Artifacts) không đỏ. → Kiểm: workflow `ossf/scorecard-action` upload SARIF; badge trong README trỏ kết quả thật. · Nguồn: OpenSSF Scorecard v5.7.0 (2026-11-19); OpenSSF Best Practices Badge
+- [ ] `XC-OSS-020` **SHOULD** Dự án mã mở tự đánh giá theo **OpenSSF OSPS Baseline** (Level 1 cho S, 2 cho M, 3 cho L — ánh xạ cỡ→Level là quy ước của khung; Baseline xếp Level theo hồ sơ dự án; ghim phiên bản, vd v2026.08.28 (bản hiện hành chưa xác minh: baseline.openssf.org, đọc 2026-11-24), và ghi control `retired`) vào `docs/compliance/osps-baseline.yaml`: mỗi control `OSPS-XX-NN.NN` có trạng thái, ID X-Templates tương ứng, ánh xạ SSDF/SLSA/Scorecard (theo bảng mapping chính thức) và link bằng chứng; file này giữ chi tiết, `docs/compliance/controls.yaml` ([`CMP-AUDIT-001`](../16-compliance-privacy/records-and-audit-readiness.md)) chỉ tham chiếu tới nó. → Kiểm: YAML hợp lệ, không control nào của mức đã chọn thiếu trạng thái; id control khớp `OSPS-[A-Z]{2}-\d{2}\.\d{2}`; control `met` có link bằng chứng sống (lychee). · Nguồn: stored 09 §3c, 23 §8d; `https://baseline.openssf.org/versions/2026-08-28` (tra 2026-11-04)
 - [ ] `XC-OSS-011` **SHOULD** Triage có quy tắc: nhãn chuẩn (`bug`, `enhancement`, `good first issue`, `needs-info`, `out-of-scope`), issue template bắt buộc bước tái hiện, `needs-info` tự đóng sau 14 ngày không phản hồi, bot stale có ngoại lệ cho issue đã xác nhận; phản hồi ban đầu cho bug ≤ 7 ngày. → Kiểm: workflow `needs-info`/stale tồn tại; tỷ lệ issue 2–12 tháng được phản hồi > 50 %. · Nguồn: OpenSSF Badge `report_process`, `report_responses`; catalog 20 §3c (`needs-info` 14 ngày)
 - [ ] `XC-OSS-012` **SHOULD** `SCOPE.md` + `.out-of-scope/` công khai tiêu chí nhận (failure quan sát được, hợp triết lý) và danh sách đã từ chối có lý do; `+1` không được tính là bằng chứng. → Kiểm: file tồn tại; issue bị đóng `out-of-scope` trỏ file tương ứng. · Nguồn: catalog 20 §3c; [`docs-for-ai-agents.md`](docs-for-ai-agents.md) XC-DOCAI-008
 - [ ] `XC-OSS-013` **SHOULD** Tuân thủ **REUSE 3.3**: `LICENSES/<SPDX-id>.txt`, header `SPDX-License-Identifier`/`SPDX-FileCopyrightText` hoặc `REUSE.toml`; thông báo bên thứ ba (`THIRD_PARTY_NOTICES`) sinh từ SBOM. → Kiểm: `reuse lint` 0 lỗi trong CI; file notices cập nhật mỗi release. · Nguồn: REUSE Specification 3.3 (2024-11-14); SPDX License List 3.29.0
@@ -56,6 +57,7 @@ updated: 2026-10-14
 - [ ] `XC-OSS-017` **MAY** Đóng góp do AI sinh được khai báo (nhãn/mục trong PR template: công cụ nào, người đã review), và CONTRIBUTING nói rõ chính sách (chấp nhận có review người; không chấp nhận PR hàng loạt không có người chịu trách nhiệm). → Kiểm: PR template có ô; nhãn `ai-assisted` dùng được. · Nguồn: P11 (minh bạch khi dùng AI); catalog 22 §9c (tách quyền job có model)
 - [ ] `XC-OSS-018` **MAY** Kênh cộng đồng (Discussions/Discord/mailing list) được ghi trong `SUPPORT.md` với kỳ vọng phản hồi; FUNDING.yml nếu nhận tài trợ. → Kiểm: `SUPPORT.md` tồn tại; link sống (lychee). · Nguồn: GitHub default community health files
 - [ ] `XC-OSS-019` **MAY** Mirror/fork phải **cite upstream** và ghi khác biệt; kiểm trạng thái upstream (archive/đổi tên) định kỳ. → Kiểm: README fork có mục "Upstream" + commit base. · Nguồn: catalog WORKFLOW/README §18 (mirror cite upstream)
+- [ ] `XC-OSS-021` **MAY** Repo công khai có lệnh cài theo tên ghi mục "kênh chính thức" (repo, gói registry, domain) trong README và `SECURITY.md` (chống mạo danh/site giả phát mã độc); repo đông người dùng có thể chạy job ẩn bình luận chứa lệnh tải-và-chạy từ host không có trong docs. → Kiểm: README/`SECURITY.md` có mục; workflow truyền text sự kiện qua `env:` (không nội suy vào shell), `zizmor` sạch. · Nguồn: stored 10 §6b, 14 §5c; `https://docs.zizmor.sh/audits/` (tra 2026-11-04)
 
 ## Bẫy thường gặp
 
@@ -83,7 +85,7 @@ updated: 2026-10-14
 | SECURITY/CoC điền đủ | script grep placeholder (`INSERT`, `TODO`, `example.com`) | `check:health-files` | CI | 0 placeholder |
 | security.txt | curl | `curl -f https://<host>/.well-known/security.txt` | smoke | 200, `Expires` < 1 năm |
 | Triage | workflow `needs-info`/stale (actions/stale, MIT) | — | cron | `needs-info` đóng sau 14 ngày |
-| Phát hành | release-please v17.11.2 / git-cliff v2.14.2 · syft v1.54.1 · cosign (Apache-2.0) | theo [`../12-security/supply-chain.md`](../12-security/supply-chain.md) | release | SBOM + checksum + chữ ký |
+| Phát hành | release-please v17.11.2 / git-cliff v2.14.2 · syft v1.57.2 (2026-11-16) · cosign (Apache-2.0) | theo [`../12-security/supply-chain.md`](../12-security/supply-chain.md) | release | SBOM + checksum + chữ ký |
 | Bí mật lịch sử | gitleaks v8.30.1 (MIT) | `gitleaks git --log-opts=--all` | trước khi mở mã + cron | 0 |
 
 ## Nguồn
@@ -95,9 +97,9 @@ updated: 2026-10-14
 - opensource.guide — Your Code of Conduct: <https://opensource.guide/code-of-conduct/> — xác minh 2026-10-13; choosealicense.com (GitHub): <https://choosealicense.com/> — xác minh 2026-10-13
 - Developer Certificate of Origin 1.1 (Linux Foundation): <https://developercertificate.org/> — xác minh 2026-10-13
 - OpenSSF Best Practices Badge criteria (passing: `contribution`, `report_process`, `vulnerability_report_*` 14 ngày, `release_notes`, `floss_license_osi`): <https://www.bestpractices.dev/en/criteria/0> — xác minh 2026-10-13; mức silver `bus_factor` **(chưa xác minh — chỉ đọc trang passing)**
-- OpenSSF Scorecard v5.6.0 (Apache-2.0; checks và mức rủi ro): <https://github.com/ossf/scorecard> — xác minh 2026-10-13
+- OpenSSF Scorecard v5.7.0 (2026-11-19) (Apache-2.0; checks và mức rủi ro): <https://github.com/ossf/scorecard> — xác minh 2026-11-24
 - RFC 9116 security.txt: <https://www.rfc-editor.org/rfc/rfc9116> — xác minh 2026-10-13
 - REUSE Specification 3.3 (2024-11-14): <https://reuse.software/spec-3.3/> — xác minh 2026-10-13; reuse 6.2.0 (PyPI) — xác minh 2026-10-13; SPDX License List 3.29.0: <https://spdx.org/licenses/> — xác minh 2026-10-13
 - SLSA v1.2 là bản hiện hành (v1.1 đã retired): <https://slsa.dev/spec/v1.1/levels> — xác minh 2026-10-13
 - Keep a Changelog 1.1.0: <https://keepachangelog.com/en/1.1.0/> — xác minh 2026-10-13
-- Catalog `seeker19110/stored` 20 §3c–3d (SCOPE.md, `needs-info` 14 ngày, sao ≠ chất lượng), 04 §2c (5,5 % repo "official" archive), 22 §9c, 23 §8.1 (`author_association`, ma trận vệ sinh), README §18 (mirror cite upstream) theo [`../../research/2026-10-13-stored-catalog-extraction.md`](../../research/2026-10-13-stored-catalog-extraction.md), đọc 2026-10-13.
+- Catalog `www-donghanhcungban-org/stored` 20 §3c–3d (SCOPE.md, `needs-info` 14 ngày, sao ≠ chất lượng), 04 §2c (5,5 % repo "official" archive), 22 §9c, 23 §8.1 (`author_association`, ma trận vệ sinh), README §18 (mirror cite upstream) theo [`../../research/2026-10-13-stored-catalog-extraction.md`](../../research/2026-10-13-stored-catalog-extraction.md), đọc 2026-10-13.
